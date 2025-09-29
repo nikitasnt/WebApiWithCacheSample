@@ -1,8 +1,13 @@
+using Api;
+using Api.Cache;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+builder.Services.AddSingleton<ICache, MemoryCache>();
 
 var app = builder.Build();
 
@@ -32,6 +37,37 @@ app.MapGet("/weatherforecast", () =>
         return forecast;
     })
     .WithName("GetWeatherForecast");
+
+app.MapGet("/data/{id:int}", (int id) =>
+{
+    var cache = app.Services.GetRequiredService<ICache>();
+    var data = cache.GetById(id);
+    return data is not null ? Results.Ok(data) : Results.NotFound($"No data with ID {id}.");
+});
+
+app.MapGet("/data", () =>
+{
+    var cache = app.Services.GetRequiredService<ICache>();
+    return Results.Ok(cache.GetAll());
+});
+
+app.MapPost("/data", (DtoData data) =>
+{
+    var cache = app.Services.GetRequiredService<ICache>();
+    return cache.TrySave(data) ? Results.Ok("Saved.") : Results.Conflict($"Data with ID {data.Id} is already exists.");
+});
+
+app.MapPut("/data", (DtoData data) =>
+{
+    var cache = app.Services.GetRequiredService<ICache>();
+    return cache.TryUpdate(data) ? Results.Ok("Updated.") : Results.NotFound($"No data with ID {data.Id}.");
+});
+
+app.MapDelete("/data/{id:int}", (int id) =>
+{
+    var cache = app.Services.GetRequiredService<ICache>();
+    return cache.TryDelete(id) ? Results.Ok("Deleted.") : Results.NotFound($"No data with ID {id}.");
+});
 
 app.Run();
 
