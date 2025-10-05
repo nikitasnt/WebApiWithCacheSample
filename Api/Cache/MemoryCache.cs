@@ -6,37 +6,37 @@ public class MemoryCache : ICache
 {
     private readonly ConcurrentDictionary<int, DtoData> _dict = new();
     
-    public DtoData? GetById(int id)
+    public Task<DtoData?> GetByIdAsync(int id)
     {
         _dict.TryGetValue(id, out var result);
-        return result;
+        return Task.FromResult(result);
     }
 
-    public IEnumerable<DtoData> GetAll()
+    public Task<IEnumerable<DtoData>> GetAllAsync()
     {
-        return _dict.Values;
+        return Task.FromResult<IEnumerable<DtoData>>(_dict.Values);
     }
 
-    public bool TrySave(DtoData data)
+    public Task<bool> TrySaveAsync(DtoData data)
     {
         data.Created = DateTime.Now;
         data.Updated = DateTime.Now;
-        return _dict.TryAdd(data.Id, data);
+        return Task.FromResult(_dict.TryAdd(data.Id, data));
     }
 
-    public bool TryUpdate(DtoData data)
+    public Task<bool> TryUpdateAsync(DtoData data)
     {
         if (!_dict.TryGetValue(data.Id, out var old))
         {
-            return false;
+            return Task.FromResult(false);
         }
         data.Created = old.Created;
         data.Updated = DateTime.Now;
-        return _dict.TryUpdate(data.Id, data, old);
+        return Task.FromResult(_dict.TryUpdate(data.Id, data, old));
     }
 
-    public bool TryDelete(int id)
+    public Task<bool> TryDeleteAsync(int id)
     {
-        return _dict.TryRemove(id, out _);
+        return Task.FromResult(_dict.TryRemove(id, out _));
     }
 }

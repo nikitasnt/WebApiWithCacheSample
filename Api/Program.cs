@@ -38,35 +38,37 @@ app.MapGet("/weatherforecast", () =>
     })
     .WithName("GetWeatherForecast");
 
-app.MapGet("/data/{id:int}", (int id) =>
+app.MapGet("/data/{id:int}", async (int id) =>
 {
     var cache = app.Services.GetRequiredService<ICache>();
-    var data = cache.GetById(id);
+    var data = await cache.GetByIdAsync(id);
     return data is not null ? Results.Ok(data) : Results.NotFound($"No data with ID {id}.");
 });
 
-app.MapGet("/data", () =>
+app.MapGet("/data", async () =>
 {
     var cache = app.Services.GetRequiredService<ICache>();
-    return Results.Ok(cache.GetAll());
+    return Results.Ok(await cache.GetAllAsync());
 });
 
-app.MapPost("/data", (DtoData data) =>
+app.MapPost("/data", async (DtoData data) =>
 {
     var cache = app.Services.GetRequiredService<ICache>();
-    return cache.TrySave(data) ? Results.Ok("Saved.") : Results.Conflict($"Data with ID {data.Id} is already exists.");
+    return await cache.TrySaveAsync(data)
+        ? Results.Ok("Saved.")
+        : Results.Conflict($"Data with ID {data.Id} is already exists.");
 });
 
-app.MapPut("/data", (DtoData data) =>
+app.MapPut("/data", async (DtoData data) =>
 {
     var cache = app.Services.GetRequiredService<ICache>();
-    return cache.TryUpdate(data) ? Results.Ok("Updated.") : Results.NotFound($"No data with ID {data.Id}.");
+    return await cache.TryUpdateAsync(data) ? Results.Ok("Updated.") : Results.NotFound($"No data with ID {data.Id}.");
 });
 
-app.MapDelete("/data/{id:int}", (int id) =>
+app.MapDelete("/data/{id:int}", async (int id) =>
 {
     var cache = app.Services.GetRequiredService<ICache>();
-    return cache.TryDelete(id) ? Results.Ok("Deleted.") : Results.NotFound($"No data with ID {id}.");
+    return await cache.TryDeleteAsync(id) ? Results.Ok("Deleted.") : Results.NotFound($"No data with ID {id}.");
 });
 
 app.Run();

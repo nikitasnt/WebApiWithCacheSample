@@ -2,13 +2,13 @@ namespace Api.Cache;
 
 public interface ICache
 {
-    DtoData? GetById(int id);
+    Task<DtoData?> GetByIdAsync(int id);
 
-    IEnumerable<DtoData> GetAll();
+    Task<IEnumerable<DtoData>> GetAllAsync();
 
-    bool TrySave(DtoData data);
+    Task<bool> TrySaveAsync(DtoData data);
 
-    bool TryUpdate(DtoData data);
+    Task<bool> TryUpdateAsync(DtoData data);
 
-    bool TryDelete(int id);
+    Task<bool> TryDeleteAsync(int id);
 }
