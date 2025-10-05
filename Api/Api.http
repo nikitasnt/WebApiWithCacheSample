@@ -1,19 +1,15 @@
-@Api_HostAddress = http://localhost:5201
-@DataAddress = {{Api_HostAddress}}/data
-
-GET {{Api_HostAddress}}/weatherforecast/
-Accept: application/json
+@ApiAddress = http://localhost:5201/data
 
 ### Get by ID
-GET {{DataAddress}}/1
+GET {{ApiAddress}}/1
 Content-Type: application/json
 
 ### Get all
-GET {{DataAddress}}
+GET {{ApiAddress}}
 Content-Type: application/json
 
 ### Save
-POST {{DataAddress}}
+POST {{ApiAddress}}
 Content-Type: application/json
 
 {
@@ -22,7 +18,7 @@ Content-Type: application/json
 }
 
 ### Update
-PUT {{DataAddress}}
+PUT {{ApiAddress}}
 Content-Type: application/json
 
 {
@@ -31,5 +27,5 @@ Content-Type: application/json
 }
 
 ### Delete
-DELETE {{DataAddress}}/1
+DELETE {{ApiAddress}}/1
 Content-Type: application/json
