@@ -4,4 +4,7 @@
     build:
       context: .
       dockerfile: Api/Dockerfile
-
+    depends_on:
+      - redis
+  redis:
+    image: redis
