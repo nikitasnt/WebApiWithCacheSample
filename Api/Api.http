@@ -4,10 +4,6 @@
 GET {{ApiAddress}}/1
 Content-Type: application/json
 
-### Get all
-GET {{ApiAddress}}
-Content-Type: application/json
-
 ### Save
 POST {{ApiAddress}}
 Content-Type: application/json

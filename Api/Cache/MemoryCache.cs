@@ -12,11 +12,6 @@ public class MemoryCache : ICache
         return Task.FromResult(result);
     }
 
-    public Task<IEnumerable<DtoData>> GetAllAsync()
-    {
-        return Task.FromResult<IEnumerable<DtoData>>(_dict.Values);
-    }
-
     public Task<bool> TrySaveAsync(DtoData data)
     {
         data.Created = DateTime.Now;

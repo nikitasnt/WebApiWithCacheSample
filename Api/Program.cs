@@ -30,12 +30,6 @@ app.MapGet("/data/{id:int}", async (int id) =>
     return data is not null ? Results.Ok(data) : Results.NotFound($"No data with ID {id}.");
 });
 
-app.MapGet("/data", async () =>
-{
-    var cache = app.Services.GetRequiredService<ICache>();
-    return Results.Ok(await cache.GetAllAsync());
-});
-
 app.MapPost("/data", async (DtoData data) =>
 {
     var cache = app.Services.GetRequiredService<ICache>();

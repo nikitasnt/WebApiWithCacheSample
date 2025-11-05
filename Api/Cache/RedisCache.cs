@@ -11,11 +11,6 @@ public class RedisCache(IDistributedCache cache) : ICache
         return json == null ? null : JsonSerializer.Deserialize<DtoData>(json);
     }
 
-    public Task<IEnumerable<DtoData>> GetAllAsync()
-    {
-        throw new NotImplementedException();
-    }
-
     public async Task<bool> TrySaveAsync(DtoData data)
     {
         data.Created = DateTime.Now;
